@@ -250,7 +250,7 @@
   @media (min-width:900px){
     .page{
       display:grid;
-      grid-template-columns:minmax(420px, 40%) 1fr;
+      grid-template-columns:minmax(420px, 36%) 1fr;
       align-items:stretch;
       padding:0;
     }
@@ -271,15 +271,21 @@
         linear-gradient(180deg, rgba(13,9,6,0) 70%, rgba(13,9,6,0.35) 100%);
     }
     .content{
-      max-width:640px;
+      max-width:900px;
       width:100%;
       margin:0 auto;
-      padding:88px 64px 96px;
+      padding:88px 88px 96px;
       display:flex;
       flex-direction:column;
       justify-content:center;
     }
-    .logo-wrap img{ max-width:380px; }
+    .logo-wrap img{ max-width:440px; }
+    .field-row{
+      display:flex;
+      gap:32px;
+      margin-bottom:22px;
+    }
+    .field-row .field{ flex:1; margin-bottom:0; }
     .event-meta .date{ font-size:34px; }
     .event-meta .time{ font-size:16px; }
     .eyebrow{ font-size:12.5px; }
@@ -324,20 +330,22 @@
       </div>
 
       <form id="rsvpForm">
-        <div class="field">
-          <label for="guestName">Full name</label>
-          <input type="text" id="guestName" autocomplete="name" placeholder="Enter your name">
-          <div class="error" id="nameError">Please enter your name.</div>
-        </div>
-
-        <div class="field">
-          <label>Will you attend?</label>
-          <div class="segmented" id="attendingSeg">
-            <button type="button" data-val="si">I'll be there</button>
-            <button type="button" data-val="no">Can't make it</button>
-            <button type="button" data-val="tal">Not sure yet</button>
+        <div class="field-row">
+          <div class="field">
+            <label for="guestName">Full name</label>
+            <input type="text" id="guestName" autocomplete="name" placeholder="Enter your name">
+            <div class="error" id="nameError">Please enter your name.</div>
           </div>
-          <div class="error" id="attendError">Please select an option.</div>
+
+          <div class="field">
+            <label>Will you attend?</label>
+            <div class="segmented" id="attendingSeg">
+              <button type="button" data-val="si">I'll be there</button>
+              <button type="button" data-val="no">Can't make it</button>
+              <button type="button" data-val="tal">Not sure yet</button>
+            </div>
+            <div class="error" id="attendError">Please select an option.</div>
+          </div>
         </div>
 
         <div class="field" id="guestsField">
